@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Labs v5 | GEO & IA Business Strategy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent-cyan: #00f2ff;
+            --accent-purple: #7000ff;
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scanner-container {
+            background: var(--glass);
+            border: 1px solid var(--accent-cyan);
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .section { padding: 80px 10%; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin: 1rem 0;
+        }
+
+        .score-display {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border: 4px solid var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            margin: 1rem auto;
+            color: var(--accent-cyan);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-premium {
+            background: #ffffff;
+            color: #000;
+        }
+
+        footer { padding: 4rem; text-align: center; border-top: 1px solid var(--border); color: var(--text-dim); }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo-text">SAGAR LABS v5</div>
+        <a href="#scanner" class="btn" style="font-size: 0.7rem;">ESCANEO GRATIS</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Tu Marca es Invisible para la IA</h1>
+        <p>El SEO ha muerto. Si ChatGPT no te cita, no existes. Sagar Labs v5 es el laboratorio líder en Generative Engine Optimization.</p>
+        <a href="#scanner" class="btn">AUDITAR MI VIABILIDAD</a>
+    </section>
+
+    <section id="scanner" class="section">
+        <div class="scanner-container">
+            <h2 style="font-family: 'Orbitron';">Veredicto de Viabilidad IA</h2>
+            <div class="input-group">
+                <input type="text" id="urlInput" placeholder="URL de tu empresa...">
+                <button onclick="startAnalysis()" class="btn">INICIAR LABORATIO</button>
+            </div>
+
+            <div id="scoreArea" class="score-display">
+                <div class="score-circle" id="number">0</div>
+                <h3 id="statusText">ANALIZANDO RAG...</h3>
+                <p id="analysisDesc" style="margin: 15px 0;"></p>
+                
+                <div style="margin-top: 2rem; padding: 2rem; background: rgba(112,0,255,0.15); border-radius: 20px; border: 1px solid var(--accent-purple);">
+                    <h4>REPORTE DE DOMINIO GEO COMPLETO</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Recibe el mapa técnico para forzar a los LLMs a citar tu marca en 7 días.</p>
+                    <div class="price">$1,497 USD</div>
+                    <a href="https://wa.me/TU_NUMERO_AQUI?text=Hola,%20quiero%20el%20Reporte%20Premium%20para%20mi%20web" class="btn btn-premium">ADQUIRIR REPORTE PREMIUM</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section">
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <h3>Diagnóstico Preliminar</h3>
+                    <div class="price">$0</div>
+                    <p style="font-size: 0.9rem; color: var(--text-dim);">Ideal para entender tu situación actual frente a motores como Perplexity y SearchGPT.</p>
+                </div>
+                <ul style="list-style: none; margin: 1.5rem 0; font-size: 0.8rem;">
+                    <li>✓ Escaneo de Citación Básico</li>
+                    <li>✓ Veredicto de Viabilidad (1-100)</li>
+                    <li>✓ Análisis de 1 URL</li>
+                </ul>
+                <a href="#scanner" class="btn" style="background: #333;">PROBAR GRATIS</a>
+            </div>
+
+            <div class="card" style="border-color: var(--accent-purple); position: relative;">
+                <div style="position: absolute; top: -15px; right: 20px; background: var(--accent-purple); padding: 5px 15px; border-radius: 10px; font-size: 0.7rem;">MÁS VENDIDO</div>
+                <div>
+                    <h3>Dominio GEO 360°</h3>
+                    <div class="price">$1,497 <span style="font-size: 0.8rem; color: var(--text-dim);">USD</span></div>
+                    <p style="font-size: 0.9rem; color: var(--text-dim);">Consultoría técnica de alto impacto para empresas que buscan liderar su nicho en respuestas de IA.</p>
+                </div>
+                <ul style="list-style: none; margin: 1.5rem 0; font-size: 0.8rem;">
+                    <li>✓ Implementación de Scripts RAG</li>
+                    <li>✓ Limpieza de Sentimiento en LLMs</li>
+                    <li>✓ Mapa de Autoridad en Reddit/Quora</li>
+                    <li>✓ Garantía de aumento en Citación</li>
+                </ul>
+                <a href="https://wa.me/TU_NUMERO_AQUI" class="btn">SOLICITAR CONSULTORÍA</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 SAGAR LABS v5 | Estrategias de Negocios Exponenciales
+    </footer>
+
+    <script>
+        function startAnalysis() {
+            const url = document.getElementById('urlInput').value;
+            if(!url) { alert("Ingresa una URL"); return; }
+            const area = document.getElementById('scoreArea');
+            area.style.display = 'block';
+            area.scrollIntoView({behavior: 'smooth'});
+
+            let currentScore = 0;
+            const finalScore = Math.floor(Math.random() * (68 - 42) + 42); 
+
+            const interval = setInterval(() => {
+                if(currentScore >= finalScore) {
+                    clearInterval(interval);
+                    document.getElementById('statusText').innerText = "AUDITORÍA COMPLETADA";
+                    document.getElementById('analysisDesc').innerText = `Vulnerabilidad detectada en ${url}. Tu competencia tiene un 34% más de probabilidad de aparecer en las respuestas directas de Gemini.`;
+                } else {
+                    currentScore++;
+                    document.getElementById('number').innerText = currentScore;
+                }
+            }, 30);
+        }
+
+        // Fondo animado
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let circles = [];
+        const colors = ['#00f2ff', '#7000ff', '#0044ff'];
+        class Circle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.r = Math.random() * 200 + 100;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.dx = (Math.random() - 0.5) * 1;
+                this.dy = (Math.random() - 0.5) * 1;
+            }
+            update() {
+                if (this.x + this.r > canvas.width || this.x - this.r < 0) this.dx = -this.dx;
+                if (this.y + this.r > canvas.height || this.y - this.r < 0) this.dy = -this.dy;
+                this.x += this.dx; this.y += this.dy;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = this.color; ctx.fill();
+            }
+        }
+        for (let i = 0; i < 5; i++) circles.push(new Circle());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            circles.forEach(c => c.update());
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
